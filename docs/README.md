@@ -9,6 +9,7 @@ scholarship.
 |---|---|
 | [Operating and verification guide](reproducibility.md) | Frozen dependencies, offline native checks, static exports, and build outputs. |
 | [Architecture](architecture.md) | The shared engine, consumer-local policy, and artifact custody. |
+| [Interfaces](api/README.md) | Reno commands, deployment inputs, retained documents, static Pages, and the pinned shared API. |
 | [Source and coverage policy](sources.md) | Jurisdictions, documented source bounds, and unavailable or stale states. |
 | [Source validation](source-validation.md) | Recorded source checks and extraction limits. |
 | [Manuscript and render guide](manuscript/README.md) | Canonical sections, citations, figures, and pinned PDF/HTML verification. |
