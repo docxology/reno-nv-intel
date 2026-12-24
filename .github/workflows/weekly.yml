@@ -31,7 +31,6 @@ jobs:
           "$pdf_tool_bin/pdftotext" -v
           printf '%s\n' "$pdf_tool_bin" >> "$GITHUB_PATH"
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps chromium
       - run: bun run validate
       - run: bun run sources:check
       - run: bun run gov-meetings
