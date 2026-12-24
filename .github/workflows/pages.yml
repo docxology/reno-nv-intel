@@ -7,8 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: github-pages
   cancel-in-progress: true
@@ -40,7 +38,6 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Verify the committed public input and manuscript closure
         run: bun run publication:check
-      - run: bunx playwright install --with-deps chromium
       - run: bun run validate
       - run: bun run pages:export
       - run: bun run pages:validate -- .pages
@@ -49,6 +46,9 @@ jobs:
           path: .pages
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
