@@ -5,7 +5,13 @@
   "type": "module",
   "description": "Thin Reno, Nevada deployment of region-intel",
   "license": "CC-BY-SA-4.0",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "bun": "1.4.2"
+  },
   "scripts": {
+    "preinstall": "bun run scripts/runtime-check.ts",
+    "runtime:check": "bun run scripts/runtime-check.ts",
     "status": "bun run scripts/region.ts status",
     "civic:profile": "bun run scripts/region.ts civic:profile",
     "region:config": "bun run scripts/region.ts region:config",
@@ -37,7 +43,7 @@
     "region": "bun run scripts/region.ts",
     "typecheck": "bunx tsc --noEmit",
     "test": "bun test tests/",
-    "validate": "bun run typecheck && bun run scripts/region.ts validate && bun test tests/ && bun run documents:check && bun run manuscript:check",
+    "validate": "bun run runtime:check && bun run typecheck && bun run scripts/region.ts validate && bun test tests/ && bun run documents:check && bun run manuscript:check",
     "release:check": "bun run validate && bun run manuscript:validate-render -- --bundle",
     "weekly-check": "bun run scripts/region.ts weekly-check",
     "documents:import": "bun run scripts/region.ts documents:import"

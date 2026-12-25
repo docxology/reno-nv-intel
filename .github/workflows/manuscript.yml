@@ -4,13 +4,12 @@ on:
     branches: [main]
     paths: ['region.json', 'documents.json', 'configs/**', 'pages-data/**', 'scripts/**', 'docs/manuscript/**', 'docs/assets/**', 'review/**', 'package.json', 'bun.lock', '.github/workflows/manuscript.yml']
   pull_request:
-    paths: ['region.json', 'documents.json', 'configs/**', 'pages-data/**', 'scripts/**', 'docs/manuscript/**', 'docs/assets/**', 'review/**', 'package.json', 'bun.lock', '.github/workflows/manuscript.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   manuscript:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
@@ -44,6 +43,7 @@ jobs:
           pdf_tool_bin='${{ steps.pdf-tools.outputs.environment-path }}/bin'
           "$pdf_tool_bin/pdftotext" -v
           printf '%s\n' "$pdf_tool_bin" >> "$GITHUB_PATH"
+          printf 'PDF_TOOL_BIN=%s\n' "$pdf_tool_bin" >> "$GITHUB_ENV"
       - run: bun install --frozen-lockfile
       - name: Verify committed public inputs before native installation
         run: bun run publication:check
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-fonts-recommended texlive-latex-recommended texlive-latex-extra tex-gyre fonts-texgyre lmodern fonts-lmodern qpdf poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-fonts-recommended texlive-latex-recommended texlive-latex-extra tex-gyre fonts-texgyre lmodern fonts-lmodern qpdf
           sudo mktexlsr
           for regional_font in texgyrepagella-regular.otf texgyrepagella-bold.otf texgyrepagella-italic.otf texgyrepagella-bolditalic.otf texgyreheros-regular.otf texgyreheros-bold.otf texgyreheros-italic.otf texgyreheros-bolditalic.otf lmmono10-regular.otf latinmodern-math.otf; do
             if ! regional_font_path="$(kpsewhich "$regional_font")"; then
@@ -86,6 +86,16 @@ jobs:
           echo "REGION_TEMPLATE_PYTHON=$GITHUB_WORKSPACE/.template/.venv/bin/python" >> "$GITHUB_ENV"
           echo "PYTHONDONTWRITEBYTECODE=1" >> "$GITHUB_ENV"
           echo "MPLCONFIGDIR=$RUNNER_TEMP/regional-matplotlib" >> "$GITHUB_ENV"
+      - name: Verify pinned native manuscript toolchain
+        shell: bash
+        run: |
+          test "$(command -v pdftotext)" = "$PDF_TOOL_BIN/pdftotext"
+          xelatex --version | head -n 1 | grep -F '(TeX Live 2023/Debian)'
+          qpdf --version | head -n 1 | grep -F 'qpdf version 11.9.0'
+          pdftotext -v 2>&1 | head -n 1 | grep -F 'pdftotext version 26.10.0'
+          xelatex --version | head -n 1
+          qpdf --version | head -n 1
+          pdftotext -v 2>&1 | head -n 1
       - run: bun run manuscript:check
       - run: bun run manuscript:render
       - run: bun run manuscript:validate-render
