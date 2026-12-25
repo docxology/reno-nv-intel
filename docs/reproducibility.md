@@ -1,9 +1,12 @@
 # Operations and offline verification
 
 The consumer pins Bun 1.4.2 and the shared engine through its frozen lockfile.
-The [deployment](../region.json) selects the regional configuration, civic
-profile, and monitor allowlist. The [source policy](sources.md) explains their
-limits. The native commands run against retained public inputs and their
+`package.json` records that contract in `engines.bun` and `packageManager`.
+`bun run runtime:check`, also run first by `bun run validate` and by every
+command routed through `scripts/region.ts`, fails when another Bun release is
+running. The [deployment](../region.json) selects the regional configuration,
+civic profile, and monitor allowlist. The [source policy](sources.md) explains
+their limits. The native commands run against retained public inputs and their
 archived receipts.
 
 ## Local checks
@@ -55,8 +58,18 @@ original capture clocks were not replaced to obtain a passing build.
 The Linux workflows use `configs/pdf-tools-linux-64.lock`: 72 exact conda-forge
 artifact URLs with SHA-256 checksums, including Poppler 26.10.0 build h7813f90_0
 and its complete resolved native dependency closure. Micromamba 2.10.0-0 and
-the setup action are pinned; shell initialization is disabled. This lock targets
-linux-64 Ubuntu 24.04/glibc 2.39 and is not a macOS installation file. Existing
-macOS Poppler 26.10.0 remains the recorded extraction environment. Any other
-toolchain must pass the same exact byte replay; a version label alone is not
-proof of equivalent text. No text normalization or replay relaxation is used.
+the setup action are pinned; shell initialization is disabled. Every hosted job
+runs on the fixed `ubuntu-24.04` GitHub-hosted runner (glibc 2.39), which
+matches this lock target; no workflow uses `ubuntu-latest`. The lock is not a
+macOS installation file. Existing macOS Poppler 26.10.0 remains the recorded
+extraction environment. Any other toolchain must pass the same exact byte
+replay; a version label alone is not proof of equivalent text. No text
+normalization or replay relaxation is used.
+
+The manuscript workflow uses the same `ubuntu-24.04` image and installs TeX
+Live 2023 (`texlive-xetex 2023.20240207-1`) and `qpdf 11.9.0` from Ubuntu
+noble. It verifies the `xelatex`, `qpdf`, and `pdftotext` versions before
+rendering. `pdftotext` comes only from the pinned micromamba environment
+(Poppler 26.10.0), not from distro `poppler-utils`. Pandoc 3.12.1 and
+pandoc-crossref 0.3.26 remain checksum-pinned. The archived 0.1.0-draft packet
+retains the tool strings recorded by its original render.
