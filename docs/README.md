@@ -18,5 +18,7 @@ scholarship.
 The [deployment](../region.json) declares the source catalog and allowed monitors.
 The [civic profile](../configs/reno-civic.json) and [collection policy](../configs/reno-region.json)
 set the identity and operating bounds. The [document catalog](../documents.json)
-binds the retained City Title 18 edition. The [archived review packet](../review/0.1.0-draft/)
-contains the previously built PDF, complete offline HTML, figures, and receipts.
+binds the retained City Title 18 edition. The [archived review packet](../review/0.1.0-draft/) contains the previously built
+PDF, complete offline HTML, figures, and receipts. See the [review packet guide](../review/README.md)
+and [link-check exclusion manifest](../review/link-check-exclusions.json) for its
+generated-artifact link policy.

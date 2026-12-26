@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Version 0.1.0 — review draft; not a published release" />
@@ -37,27 +37,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -212,7 +218,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -1224,7 +1230,7 @@ Specification</h1>
 <h2 data-number="8.1" id="frozen-public-inputs"><span
 class="header-section-number">8.1</span> Frozen public inputs</h2>
 <p>The input commitment is:</p>
-<pre class="text"><code>bba3c2ecdbf1fc0f9a90786dd5cc7057c8b52a8cb56b5c4912ebb9bba3a4b433</code></pre>
+<pre class="text"><code>62b7fcfdacd57f089c108df52f24214df843187719c47f6d1f02d6466874fa30</code></pre>
 <p>The shared core pin is 51b18faeec1454e80a533795c6e3859eaeb5fc9b. The
 external template pin is c18dae54a07fe6ac3a7b1a1a274251c169a12e7a. The
 complete packet retains projected prose, bibliography, claim ledger,
@@ -1309,8 +1315,9 @@ extractor, let <span class="math inline">\(t_i\)</span> be the exact
 UTF-8 text assigned to page <span class="math inline">\(i\)</span>, and
 let <span class="math inline">\(L_i\)</span> count its nonempty
 extracted lines. The reported denominators are</p>
-<p><span class="math display">\[N_{\mathrm{pages}} = n, \qquad
-N_{\mathrm{lines}} = \sum_{i=1}^{n} L_i.\]</span></p>
+<p><span class="math display">\[
+N_{\mathrm{pages}} = n, \qquad N_{\mathrm{lines}} = \sum_{i=1}^{n} L_i.
+\]</span></p>
 <p>The profile reports the minimum, median and maximum of the complete
 sequence <span class="math inline">\((L_1,\ldots,L_n)\)</span>,
 including zeros. These are extraction statistics. They do not define a

@@ -124,7 +124,7 @@ No civic benefit, hazard reduction, regulatory burden, legal completeness, acces
 The input commitment is:
 
 ```text
-bba3c2ecdbf1fc0f9a90786dd5cc7057c8b52a8cb56b5c4912ebb9bba3a4b433
+62b7fcfdacd57f089c108df52f24214df843187719c47f6d1f02d6466874fa30
 ```
 
 The shared core pin is 51b18faeec1454e80a533795c6e3859eaeb5fc9b. The external template pin is c18dae54a07fe6ac3a7b1a1a274251c169a12e7a. The complete packet retains projected prose, bibliography, claim ledger, source commitments, page-level profile, CSV, three analytical figures in PNG/PDF/SVG, native PDF, extracted text and offline HTML assets. Reproducing source-derived counts requires the public retained PDF and the recorded extraction contract. Acquisition is a separate network operation; it should not be silently repeated during an offline acceptance build.

@@ -9,4 +9,5 @@ authors:
 repository-code: "https://github.com/docxology/reno-nv-intel"
 abstract: "Composable civic intelligence for Reno, Nevada: shared region-intel methods, retained public evidence and reproducible template manuscripts"
 version: "0.1.0"
-license: Apache-2.0
+date-released: "2026-12-26"
+license: CC-BY-SA-4.0
