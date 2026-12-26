@@ -17,3 +17,8 @@ This thin repository owns Reno identity, policy, a curated public source catalog
 
 The retained City Title 18 evidence covers one stated edition. Its counts refer
 to physical PDF pages and nonempty extracted lines. The paper is a review draft.
+
+## Repository standard
+
+- License: see [LICENSE](LICENSE).
+- Citation: see [CITATION.cff](CITATION.cff).

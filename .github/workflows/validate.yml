@@ -32,6 +32,8 @@ jobs:
           "$pdf_tool_bin/pdftotext" -v
           printf '%s\n' "$pdf_tool_bin" >> "$GITHUB_PATH"
       - run: bun install --frozen-lockfile
+      - name: Run unit tests
+        run: npm test
       - name: Verify the committed public input and manuscript closure
         run: bun run publication:check
       - run: bun run release:check
