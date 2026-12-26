@@ -1,0 +1,6 @@
+[project]
+name = "reno-nv-intel"
+version = "0.1.0"
+description = "Composable civic evidence for Reno, Nevada, powered by region-intel."
+requires-python = ">=3.11"
+dependencies = []
