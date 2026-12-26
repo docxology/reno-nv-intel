@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/docxology/template",
   "revision": "c18dae54a07fe6ac3a7b1a1a274251c169a12e7a",
-  "inputFingerprint": "62b7fcfdacd57f089c108df52f24214df843187719c47f6d1f02d6466874fa30",
+  "inputFingerprint": "f145e7b527706b45f02d46299590b2fb5f22e25e4d260b464cac99b2086f8d4c",
   "tools": {
     "template": "docxology/template@c18dae54a07fe6ac3a7b1a1a274251c169a12e7a",
     "python": "3.14.10 (main, Oct 26 2026, 13:59:48) [Clang 23.1.3 ]",

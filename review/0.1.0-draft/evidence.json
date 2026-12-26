@@ -353,8 +353,8 @@
     "MONITOR_COUNT": "5",
     "VERIFIED_AT": "2026-11-01T23:40:30.028Z",
     "EDITION_ID": "f687a3da4cad5ef36df9d242d53dc400570e93f675f907ac3391ff25c20e961a",
-    "CORE_PIN": "51b18faeec1454e80a533795c6e3859eaeb5fc9b",
-    "EVIDENCE_FINGERPRINT": "62b7fcfdacd57f089c108df52f24214df843187719c47f6d1f02d6466874fa30",
+    "CORE_PIN": "c4074cc7041ee975f434342229c49609a694e6b3",
+    "EVIDENCE_FINGERPRINT": "f145e7b527706b45f02d46299590b2fb5f22e25e4d260b464cac99b2086f8d4c",
     "CODE_MEDIAN_SECTIONS": "43",
     "CODE_MAX_SECTIONS": "57",
     "CODE_MIN_SECTIONS": "5",
@@ -387,11 +387,11 @@
       "bytes": 3561
     },
     "package.json": {
-      "sha256": "8d216c89441e286c3a3bde69d87769db69d2cd90f0aaec3c3cdbe837dd82bef3",
+      "sha256": "66b91827175b1c8d3eae4d6c2b38d3fb3f15719fa8620dc93854f594057d800b",
       "bytes": 3144
     },
     "bun.lock": {
-      "sha256": "639d4784ab63de615f07190cde2d48be3fd1f08209369608879ad85490273826",
+      "sha256": "9f92e2e107c4ee58982d63fc708739bf7106f7a33d1b955c1a2dc3e157532a49",
       "bytes": 8735
     },
     "docs/manuscript/config.json": {
@@ -455,8 +455,8 @@
       "bytes": 11452
     }
   },
-  "rendererSha256": "9487afa025eadf7d3bb20ddaa042a17fffa2a0d18a39e2513a34cc89d1e6d955",
-  "inputFingerprint": "62b7fcfdacd57f089c108df52f24214df843187719c47f6d1f02d6466874fa30",
+  "rendererSha256": "0e63c4850082f01b6bb3513b06a336bb2ad0aaf84d1f11f28e2f0bd35732e516",
+  "inputFingerprint": "f145e7b527706b45f02d46299590b2fb5f22e25e4d260b464cac99b2086f8d4c",
   "limitations": [
     "Retained public PDF edition; not the full municipal code",
     "Physical PDF pages and nonempty extracted lines are extraction units, not legal sections",
