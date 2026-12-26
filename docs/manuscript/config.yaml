@@ -27,3 +27,7 @@ files:
   - 07_conclusion.md
   - 08_appendix_formalism.md
   - 99_references.md
+publication:
+  github_repository: "docxology/reno-nv-intel"
+  repository_url: "https://github.com/docxology/reno-nv-intel"
+  release_status: "repository-standard compliance baseline"
