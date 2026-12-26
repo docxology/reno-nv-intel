@@ -16,6 +16,6 @@ Line counts are properties of a particular extraction and layout. They do not id
 
 ## Evidence transformation and native rendering
 
-![Local evidence and authored prose compose with shared methods and an independently pinned template. Arrows describe architecture rather than measured effects.](figures/architecture.png){#fig:architecture}
+![Local evidence and authored prose compose with shared methods and an independently pinned template. Arrows describe architecture rather than measured effects.](../output/figures/architecture.png){#fig:architecture}
 
 The shared renderer derives numerical variables, a full page-level CSV, descriptive statistics and publication figures from captured inputs. It fingerprints the deployment, policy, source bytes, lockfile, prose, cover and renderer implementation. Claim-ledger evidence must name captured public files. Native rendering calls the pinned template's RenderManager for combined PDF and web output, retains its provenance and offline assets, and validates exact member bytes before packaging. Pages consumes the same validated packet. A renderer pass is technical evidence and does not supply independent scientific approval.

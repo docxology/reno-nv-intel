@@ -34,6 +34,15 @@ test("release metadata, package metadata, and license agree", async () => {
   expect(await readFile("TODO.md", "utf8")).toContain("docs/TODO.md");
 });
 
+test("archived review draft has an explicit link-check exclusion manifest and guide", async () => {
+  const manifest = JSON.parse(await readFile("review/link-check-exclusions.json", "utf8"));
+  expect(manifest.schemaVersion).toBe("repo-link-check-exclusions/v1");
+  expect(manifest.excluded[0].path).toBe("review/0.1.0-draft/**/*.md");
+  expect(manifest.excluded[0].buildPrerequisite).toContain("manuscript:bundle");
+  expect(await readFile("review/README.md", "utf8")).toContain("0.1.0-draft/");
+  expect(await readFile("docs/README.md", "utf8")).toContain("link-check-exclusions.json");
+});
+
 test("Reno civic profile and region alert configuration validate with rejection paths", async () => {
   const profile = validateCivicProfile(JSON.parse(await readFile("configs/reno-civic.json", "utf8")));
   expect(profile.id).toBe("reno-nv");
