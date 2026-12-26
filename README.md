@@ -14,6 +14,7 @@ This thin repository owns Reno identity, policy, a curated public source catalog
 - [Evidence and coverage policy](docs/sources.md) for source clocks, jurisdictions, and availability.
 - [Manuscript](docs/manuscript/README.md) for the canonical study, retained figures, and pinned reader build.
 - [Offline verification](docs/reproducibility.md) for the original PDF replay and static export.
+- [Maintenance backlog](TODO.md) for the canonical deployment TODO pointer.
 
 The retained City Title 18 evidence covers one stated edition. Its counts refer
 to physical PDF pages and nonempty extracted lines. The paper is a review draft.

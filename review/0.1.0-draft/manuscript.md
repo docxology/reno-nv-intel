@@ -42,7 +42,7 @@ Line counts are properties of a particular extraction and layout. They do not id
 
 ## Evidence transformation and native rendering
 
-![Local evidence and authored prose compose with shared methods and an independently pinned template. Arrows describe architecture rather than measured effects.](../output/figures/architecture.png){#fig:architecture}
+![Local evidence and authored prose compose with shared methods and an independently pinned template. Arrows describe architecture rather than measured effects.](figures/architecture.png){#fig:architecture}
 
 The shared renderer derives numerical variables, a full page-level CSV, descriptive statistics and publication figures from captured inputs. It fingerprints the deployment, policy, source bytes, lockfile, prose, cover and renderer implementation. Claim-ledger evidence must name captured public files. Native rendering calls the pinned template's RenderManager for combined PDF and web output, retains its provenance and offline assets, and validates exact member bytes before packaging. Pages consumes the same validated packet. A renderer pass is technical evidence and does not supply independent scientific approval.
 
@@ -59,7 +59,7 @@ f687a3da4cad5ef36df9d242d53dc400570e93f675f907ac3391ff25c20e961a
 
 The extraction contains 555 physical PDF pages and 21850 nonempty extracted lines. These replace neither legal article counts nor section counts. The PDF viewer's physical page index includes front matter; the source's printed page labels can therefore differ. The descriptive profile spans every physical page. Its minimum is 5, median 43, maximum 57 nonempty lines, with 0 pages having no nonempty extracted lines. No pages are dropped to improve the distribution.
 
-![Complete distribution of nonempty extracted lines over physical PDF pages, with the twelve largest pages labeled by PDF page number. These layout-dependent counts are not legal section counts or a burden measure.](../output/figures/corpus-profile.png){#fig:corpus-profile}
+![Complete distribution of nonempty extracted lines over physical PDF pages, with the twelve largest pages labeled by PDF page number. These layout-dependent counts are not legal section counts or a burden measure.](figures/corpus-profile.png){#fig:corpus-profile}
 
 The complete all-page CSV accompanies this figure. A page with many extracted lines may contain dense text, tabular content or formatting artifacts. A sparse page may contain an image or a chapter boundary. Neither condition identifies substantive importance. The descriptive statistics summarize this single retained edition and extraction procedure; they do not support a population confidence interval or a temporal trend.
 
@@ -192,7 +192,7 @@ The profile reports the minimum, median and maximum of the complete sequence $(L
 
 Replay acceptance requires the configured source identity, original PDF hash, physical page membership and exact extracted texts to agree with the retained receipt. Publication correspondence additionally requires the selected Git reference to contain the same public input and native packet bytes. Neither relation implies semantic truth or continuing legal currency.
 
-![Recorded source structure, selected operating policy and native rendering support separate claims. Human review and legal currency are outside these mechanical checks.](../output/figures/evidence-boundaries.png){#fig:evidence-boundaries latex-placement=H}
+![Recorded source structure, selected operating policy and native rendering support separate claims. Human review and legal currency are outside these mechanical checks.](figures/evidence-boundaries.png){#fig:evidence-boundaries latex-placement=H}
 
 The claim ledger records the scope and unestablished outcomes alongside each evidence locator. This is a practical traceability device rather than a formal proof of correctness. It makes disagreements locatable: an extraction mismatch, a source-identity change and a substantive legal objection should not be collapsed into one undifferentiated build result.
 
