@@ -28,18 +28,26 @@ test("release metadata, package metadata, and license agree", async () => {
   const python = Bun.TOML.parse(await readFile("pyproject.toml", "utf8")) as { project: { version: string } };
   const yaml = Bun.YAML.parse(await readFile("docs/manuscript/config.yaml", "utf8")) as {
     paper: { version: string };
+    publication: Record<string, string>;
   };
   const native = JSON.parse(await readFile("docs/manuscript/config.json", "utf8"));
   const changelog = await readFile("CHANGELOG.md", "utf8");
-  expect(pkg.version).toBe("0.1.0");
+  expect(pkg.version).toMatch(/^\d{4}\.\d{2}\.\d{2}$/);
+  const date = pkg.version.replaceAll(".", "-");
+  expect(new Date(date).toISOString().slice(0, 10)).toBe(date);
+  const headings = changelog.split("\n").filter(line => /^## \[\d/.test(line));
+  expect(headings[0]).toBe(`## [${pkg.version}] (planned)`);
   for (const v of [cff.version, meta.version, python.project.version, yaml.paper.version]) {
     expect(v).toBe(pkg.version);
   }
-  expect(cff["date-released"]).toBe("2026-12-26");
+  expect(cff["date-released"]).toBeUndefined();
+  expect(yaml.publication).toMatchObject({
+    release_status: "unreleased", intended_version: pkg.version, last_published_version: "0.1.0",
+  });
   expect(cff.license).toBe(pkg.license);
   expect(meta.license).toBe("https://spdx.org/licenses/" + pkg.license);
   expect(changelog).toContain("## [0.1.0] - 2026-12-26");
-  expect(native).toMatchObject({ version: "0.1.0", status: "review-draft" });
+  expect(native).toMatchObject({ version: pkg.version, status: "review-draft" });
   expect(pkg.license).toBe("CC-BY-SA-4.0");
   expect(pkg.repository).toEqual({ type: "git", url: "https://github.com/docxology/reno-nv-intel.git" });
   expect(pkg.homepage).toBe("https://docxology.github.io/reno-nv-intel/");

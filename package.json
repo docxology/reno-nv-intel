@@ -1,6 +1,6 @@
 {
   "name": "reno-nv-intel",
-  "version": "0.1.0",
+  "version": "2026.12.31",
   "private": true,
   "type": "module",
   "description": "Thin Reno, Nevada deployment of region-intel",

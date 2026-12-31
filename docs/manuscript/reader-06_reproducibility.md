@@ -5,7 +5,7 @@
 The input commitment is:
 
 ```text
-f145e7b527706b45f02d46299590b2fb5f22e25e4d260b464cac99b2086f8d4c
+b1dc23184f1eda8f8dbfa181f8d63d55be73e6f03d26ef36c8667ca3ac059149
 ```
 
 The shared core pin is c4074cc7041ee975f434342229c49609a694e6b3. The external template pin is c18dae54a07fe6ac3a7b1a1a274251c169a12e7a. The complete packet retains projected prose, bibliography, claim ledger, source commitments, page-level profile, CSV, three analytical figures in PNG/PDF/SVG, native PDF, extracted text and offline HTML assets. Reproducing source-derived counts requires the public retained PDF and the recorded extraction contract. Acquisition is a separate network operation; it should not be silently repeated during an offline acceptance build.

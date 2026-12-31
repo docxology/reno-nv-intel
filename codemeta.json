@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "reno-nv-intel",
   "description": "Composable civic evidence for Reno, Nevada, powered by region-intel.",
-  "version": "0.1.0",
+  "version": "2026.12.31",
   "license": "https://spdx.org/licenses/CC-BY-SA-4.0",
   "codeRepository": "https://github.com/docxology/reno-nv-intel",
   "author": [

@@ -12,8 +12,10 @@ The shared regional engine reads [its native metadata](config.json). The
 [Template reader metadata](config.yaml), [preamble](preamble.md), and
 [figure registry](figure_registry.json) support the local PDF and HTML build
 with the documentation-standardization Template pin. Both use the same prose.
-The numbered sources' image links resolve after staging. The reader and
-the native draft retain the same 0.1.0 version and source dates.
+The [native draft](../../review/2026.12.31-draft/) and offline reader use
+the planned version `2026.12.31`. The original source dates remain in force.
+Copies of three figures under `docs/output/figures/` and `review/output/figures/`
+resolve the numbered sources' and review packets' links before staging.
 
 ## Read all ten sections offline
 
@@ -26,17 +28,17 @@ evidence tokens. Keep those sources and the archived packet unchanged when
 refreshing the reader copies.
 
 Treat the copies as generated files. To reproduce one, verify the corresponding
-[archived section](../../review/0.1.0-draft/) against
-[its receipt](../../review/0.1.0-draft/review-receipt.json). Copy its resolved
+[current native section](../../review/2026.12.31-draft/) against
+[its receipt](../../review/2026.12.31-draft/review-receipt.json). Copy its resolved
 text, changing only Markdown image destinations from `../output/figures/`
 to `figures/` for the [local mirrors](figures/README.md). From the project
 root, run `bun test tests/manuscript-reader.test.ts tests/manuscript-figures.test.ts`.
 The tests compare the ordered list and reader bytes with the canonical
-sources, archived variables, receipt and figure files. Changed source evidence
+sources, current draft variables, receipt and figure files. Changed source evidence
 requires a newly qualified edition. Keep the original source clocks and the
 [recorded PDF stream warning](../source-validation.md) with the edition.
 
-## Render and validate the retained edition
+## Render and validate the current draft
 
 Prepare uv, XeLaTeX, and a compatible Pandoc and pandoc-crossref pair using the
 [pinned Template run guide](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/RUN_GUIDE.md).
@@ -56,7 +58,7 @@ From the Template checkout, stage only the archived aggregate variables and
 the three published manuscript figures plus the cover. The [reader evidence](template-evidence.json)
 also supplies source-backed numeric fields such as the archived HTTP status and
 engine limits. The evidence and figure
-hashes are checked against the archived receipt, and every numbered source is
+hashes are checked against the current draft receipt, and every numbered source is
 checked against the evidence commitment before the Template helper resolves it.
 
 ```sh
@@ -71,7 +73,8 @@ import yaml
 from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
 
 root = Path("projects/working/reno-nv-intel")
-archive = root / "review/0.1.0-draft"
+native = json.loads((root / "docs/manuscript/config.json").read_bytes())
+archive = root / "review" / (native["version"] + "-draft")
 receipt = json.loads((archive / "review-receipt.json").read_bytes())
 
 def receipt_member(name):
@@ -85,10 +88,12 @@ if evidence["inputFingerprint"] != receipt["inputFingerprint"]:
     raise ValueError("Retained input commitments differ")
 
 source = root / "docs/manuscript"
-for path in sorted(source.glob("[0-9][0-9]_*.md")):
-    relative = path.relative_to(root).as_posix()
-    if hashlib.sha256(path.read_bytes()).hexdigest() != evidence["files"][relative]["sha256"]:
-        raise ValueError(f"Numbered source differs from the retained evidence: {relative}")
+if receipt["version"] != native["version"] or not receipt["rendered"]:
+    raise ValueError("Native draft version or rendering status differs")
+for relative, record in evidence["files"].items():
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+        raise ValueError(f"Draft input differs from its evidence: {relative}")
 
 figures = root / "output/figures"
 figures.mkdir(parents=True)

@@ -2,14 +2,24 @@
 
 All notable changes to `reno-nv-intel` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). New development
-will use calendar versions from the next qualified edition.
+uses calendar versions. Planned entries describe work under review.
 
 ## [Unreleased]
 
+## [2026.12.31] (planned)
+
+### Added
+
+- Generate a separate review packet for the CalVer draft. Its inputs differ
+  from the 0.1.0 draft only in the package and native version metadata.
+  Preserve the original packet and the observation dates.
+- Serve the three analytical figures at the relative paths used by the
+  numbered sources and both review packets. Check them against both receipts.
+
 ### Changed
 
-- Document the transition to calendar versions for the next edition.
-  Keep the 0.1.0 draft, its inputs and the 2026-12-26 release record intact.
+- Align the software and manuscript versions and refresh the resolved input
+  fingerprint in the offline reader.
 - Align CodeMeta with the existing CC BY-SA 4.0 license.
 
 ### Fixed

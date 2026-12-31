@@ -20,7 +20,7 @@ python3 -m pytest -q tests/test_repository_standard.py
 | Manuscript reader | `tests/manuscript-reader.test.ts` checks all ten ordered entries in `docs/manuscript/config.yaml`, receipt-bound source and reader bytes, resolved values and local image destinations. |
 | Native manuscript | `bun run manuscript:check` uses `config.json` and the ten numbered sources. See the [reader and render guide](manuscript/README.md) for separate build procedures. |
 | Documentation | `python3 -m pytest -q tests/test_repository_standard.py` with pytest checks the API commands, receipt identifiers and reader list. |
-| Versioning | The offline reader and software agree with the retained `0.1.0` edition. See the [release guide](guides/versioning-and-releases.md) before changing any version. |
+| Versioning | The software, offline reader and native draft share the planned `2026.12.31` version. The `0.1.0` packet keeps its own input commitments. See the [release guide](guides/versioning-and-releases.md) before changing any version. |
 
 ## Expected results
 
