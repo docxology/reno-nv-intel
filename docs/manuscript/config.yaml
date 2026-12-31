@@ -20,12 +20,17 @@ render:
     slides: false
     docx: false
     epub: false
+# Flat reader files preserve the ten numbered native inputs. See README.md.
 files:
+  - reader-00_abstract.md
   - 01_introduction.md
+  - reader-02_methods.md
+  - reader-03_results.md
   - 04_discussion.md
   - 05_limitations_and_ethics.md
+  - reader-06_reproducibility.md
   - 07_conclusion.md
-  - 08_appendix_formalism.md
+  - reader-08_appendix_formalism.md
   - 99_references.md
 publication:
   github_repository: "docxology/reno-nv-intel"
