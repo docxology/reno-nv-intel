@@ -37,7 +37,7 @@ recommended_files:
 
 tests:
   minimum_test_files: 1
-  command: "pytest"
+  command: "bun test tests/"
 
 manuscript:
   root: docs/manuscript
@@ -51,12 +51,14 @@ versioning:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - package.json
+    - codemeta.json
+    - docs/manuscript/config.yaml
 
 api_docs:
   directory: docs/api
   generated_index: docs/api/index.md
-  command: "python scripts/build_api_docs.py --check"
+  command: "python3 -m pytest -q tests/test_repository_standard.py"
 
 severity_levels:
   - critical

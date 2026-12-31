@@ -12,7 +12,29 @@ The shared regional engine reads [its native metadata](config.json). The
 [Template reader metadata](config.yaml), [preamble](preamble.md), and
 [figure registry](figure_registry.json) support the local PDF and HTML build
 with the documentation-standardization Template pin. Both use the same prose.
-The manuscript's image links resolve after staging.
+The numbered sources' image links resolve after staging. The reader and
+the native draft retain the same 0.1.0 version and source dates.
+
+## Read all ten sections offline
+
+The ordered `files` list in [config.yaml](config.yaml) is ready for a reader
+that consumes Markdown directly. It uses the numbered source whenever that
+file is already portable. The abstract, methods, results, reproducibility
+section and appendix use flat `reader-` copies. The native loader admits only
+the `figures/` subdirectory and requires exactly ten numbered sources with
+evidence tokens. Keep those sources and the archived packet unchanged when
+refreshing the reader copies.
+
+Treat the copies as generated files. To reproduce one, verify the corresponding
+[archived section](../../review/0.1.0-draft/) against
+[its receipt](../../review/0.1.0-draft/review-receipt.json). Copy its resolved
+text, changing only Markdown image destinations from `../output/figures/`
+to `figures/` for the [local mirrors](figures/README.md). From the project
+root, run `bun test tests/manuscript-reader.test.ts tests/manuscript-figures.test.ts`.
+The tests compare the ordered list and reader bytes with the canonical
+sources, archived variables, receipt and figure files. Changed source evidence
+requires a newly qualified edition. Keep the original source clocks and the
+[recorded PDF stream warning](../source-validation.md) with the edition.
 
 ## Render and validate the retained edition
 
@@ -44,6 +66,8 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+import yaml
+
 from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
 
 root = Path("projects/working/reno-nv-intel")
@@ -74,8 +98,25 @@ copyfile(source / "figure_registry.json", figures / "figure_registry.json")
 
 variables = evidence["variables"]
 staged = write_resolved_manuscript_tree(root, variables)
+# Each generated reader copy must agree with the hydrated canonical source.
+# Keep only the canonical one in the temporary Template build.
+for generated in staged.glob("reader-*.md"):
+    canonical = staged / generated.name.removeprefix("reader-")
+    if generated.read_bytes().replace(b"](figures/", b"](../figures/") != canonical.read_bytes():
+        raise ValueError(f"Reader copy differs from the staged text of {canonical.name}")
+    generated.unlink()
 config = staged / "config.yaml"
-config.write_bytes(b"# Generated manuscript ordering\n" + config.read_bytes())
+order = yaml.safe_load(config.read_text(encoding="utf-8"))
+order["files"] = [name.removeprefix("reader-") for name in order["files"]]
+numbered = sorted(path.name for path in source.glob("[0-9][0-9]_*.md"))
+if len(numbered) != 10 or order["files"] != numbered:
+    raise ValueError("Staged reader must list the ten numbered sources in order")
+if not all((staged / name).is_file() for name in numbered):
+    raise ValueError("A numbered source is missing from the staged reader")
+config.write_text(
+    "# Generated manuscript ordering\n" + yaml.safe_dump(order, sort_keys=False),
+    encoding="utf-8",
+)
 data = root / "output/data"
 data.mkdir()
 aggregate = {
@@ -87,7 +128,7 @@ aggregate = {
 copyfile(source / "template-evidence.json", data / "reader-evidence.json")
 PY
 
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/reno-nv-intel
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/reno-nv-intel --skip-manuscript-hydration
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/reno-nv-intel
 ```
 
