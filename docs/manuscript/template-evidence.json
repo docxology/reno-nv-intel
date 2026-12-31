@@ -28,7 +28,7 @@
     "maximumMegabytesPerPdf": 16,
     "maximumMegabytesPerCollection": 64,
     "maximumPhysicalPages": 10000,
-    "source": "https://github.com/docxology/region-intel/blob/51b18faeec1454e80a533795c6e3859eaeb5fc9b/src/regional_documents.ts",
+    "source": "https://github.com/docxology/region-intel/blob/c4074cc7041ee975f434342229c49609a694e6b3/src/regional_documents.ts",
     "description": "Decimal byte limits in megabytes and the physical page ceiling in the pinned engine"
   }
 }

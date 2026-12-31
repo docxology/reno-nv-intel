@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const source = "docs/manuscript";
-const archive = "review/0.1.0-draft";
+const version = JSON.parse(readFileSync("package.json", "utf8")).version;
+const archive = `review/${version}-draft`;
 const read = (path: string) => readFileSync(path, "utf8");
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
@@ -18,7 +19,12 @@ test("reader includes each numbered section once, in order, with the retained ev
   const evidence = JSON.parse(archived("evidence.json"));
   expect(evidence.inputFingerprint).toBe(receipt.inputFingerprint);
   expect(evidence.profileId).toBe("reno-nv");
-  expect(sha256(read("package.json"))).toBe(evidence.files["package.json"].sha256);
+  expect(receipt.version).toBe(version);
+  expect(receipt.rendered).toBe(true);
+  expect(evidence.variables.EVIDENCE_FINGERPRINT).toBe(receipt.inputFingerprint);
+  for (const path of Object.keys(evidence.files)) {
+    expect(createHash("sha256").update(readFileSync(path)).digest("hex")).toBe(evidence.files[path].sha256);
+  }
 
   const config = Bun.YAML.parse(read(join(source, "config.yaml"))) as { files: string[] };
   const numbered = readdirSync(source).filter(name => /^\d{2}_.*\.md$/.test(name)).sort();
@@ -50,4 +56,25 @@ test("reader includes each numbered section once, in order, with the retained ev
     return entry;
   });
   expect(config.files).toEqual(expected);
+});
+
+test("the original review packet stays intact and both editions share the linked images", () => {
+  const historical = "review/0.1.0-draft";
+  const original = read(join(historical, "review-receipt.json"));
+  expect(sha256(original)).toBe("d7f273827ebbdf811975a78d96153c7676340b844d96f65f047ac4a63b6e586c");
+  const old = JSON.parse(original);
+  const current = JSON.parse(read(join(archive, "review-receipt.json")));
+  expect(old.version).toBe("0.1.0");
+  expect(current.inputFingerprint).not.toBe(old.inputFingerprint);
+  const hash = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
+  for (const file of Object.keys(old.files)) {
+    expect(hash(join(historical, file))).toBe(old.files[file]);
+  }
+  for (const name of ["architecture", "corpus-profile", "evidence-boundaries"]) {
+    const file = `figures/${name}.png`;
+    expect(current.files[file]).toBe(old.files[file]);
+    for (const dir of [archive, "docs/output", "review/output"]) {
+      expect(hash(join(dir, file))).toBe(old.files[file]);
+    }
+  }
 });
