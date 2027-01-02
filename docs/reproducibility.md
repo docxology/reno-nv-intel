@@ -30,6 +30,13 @@ blobs with the local public inputs and native packet. Static export materializes
 the site in `.pages/`; validation inspects that local export. Live collection
 commands and Pages deployment are separate workflows.
 
+## Hosted checks
+
+`main` requires the `validate` (Regional consumer acceptance) and `manuscript`
+(Reno manuscript native review) status checks. Both workflows run on the fixed
+`ubuntu-24.04` image, and the manuscript check runs on every pull request so
+the required gate always reports.
+
 ## Manuscript outputs
 
 The [canonical manuscript guide](manuscript/README.md) builds an offline PDF
