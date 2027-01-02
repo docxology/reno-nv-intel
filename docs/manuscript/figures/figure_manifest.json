@@ -1,0 +1,46 @@
+{
+  "files": {
+    "architecture.pdf": {
+      "bytes": 23488,
+      "sha256": "950b49c394d10afefcee62626992aa32c116621659122b16b029a0b3a6133a84"
+    },
+    "architecture.png": {
+      "bytes": 107865,
+      "sha256": "4fbe6cb2226ed987f0ecc5b495b53da070008f62fac8ce138614c908b6eb3c81"
+    },
+    "architecture.svg": {
+      "bytes": 52005,
+      "sha256": "7532988e73bbced8b4bdf0570f577c47b606e50c72ac65166fab9b6e830a5a05"
+    },
+    "corpus-profile.pdf": {
+      "bytes": 28529,
+      "sha256": "6af02be054a9b9ea0419bfb5f5b430f772981d660c96481fe0d8a2357c1eb900"
+    },
+    "corpus-profile.png": {
+      "bytes": 137821,
+      "sha256": "02667ef371d3a985d417ce7687f831a8e478afe2242e494033c4de4a1799dfe5"
+    },
+    "corpus-profile.svg": {
+      "bytes": 78872,
+      "sha256": "2203e624f049724e3e27cad89ddce1f502da0e4ce7b7bbf9cc1fe8f1a87976c6"
+    },
+    "cover.png": {
+      "bytes": 3324632,
+      "sha256": "c8b90093005d2ea2672e91bffdd2f0217a3e20f5aef7d5f80f51e1d6cf2c18d0"
+    },
+    "evidence-boundaries.pdf": {
+      "bytes": 23986,
+      "sha256": "d54d9017fa21d25b53279011be52fa3160cce926d573b124404b1b2aef47900a"
+    },
+    "evidence-boundaries.png": {
+      "bytes": 111258,
+      "sha256": "aea6273802080291d83bbed1041a9df129d380fbda5902aa0eac58cf1dc1b543"
+    },
+    "evidence-boundaries.svg": {
+      "bytes": 54739,
+      "sha256": "faa7c58923084e2cc6fb3347f3e69fa84dc7235a8ec4995392aa2fb963fec3de"
+    }
+  },
+  "schema": "docxology-manuscript-figures/1",
+  "source": "review/0.1.0-draft/figures"
+}

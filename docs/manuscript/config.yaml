@@ -1,8 +1,8 @@
-# Template reader build metadata. The archived native packet uses config.json.
+# Template reader build metadata. The current native review draft uses config.json.
 paper:
   title: "Composable Civic Evidence for Reno, Nevada"
   subtitle: "Retained regional evidence and operating boundaries"
-  version: "0.1.0"
+  version: "2026.12.31"
   date: "2026-11-01"
   cover:
     image: "figures/cover.png"
@@ -20,3 +20,21 @@ render:
     slides: false
     docx: false
     epub: false
+# Flat reader files preserve the ten numbered native inputs. See README.md.
+files:
+  - reader-00_abstract.md
+  - 01_introduction.md
+  - reader-02_methods.md
+  - reader-03_results.md
+  - 04_discussion.md
+  - 05_limitations_and_ethics.md
+  - reader-06_reproducibility.md
+  - 07_conclusion.md
+  - reader-08_appendix_formalism.md
+  - 99_references.md
+publication:
+  github_repository: "docxology/reno-nv-intel"
+  repository_url: "https://github.com/docxology/reno-nv-intel"
+  release_status: "unreleased"
+  intended_version: "2026.12.31"
+  last_published_version: "0.1.0"

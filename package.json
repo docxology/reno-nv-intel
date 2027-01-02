@@ -1,6 +1,6 @@
 {
   "name": "reno-nv-intel",
-  "version": "0.1.0",
+  "version": "2026.12.31",
   "private": true,
   "type": "module",
   "description": "Thin Reno, Nevada deployment of region-intel",
@@ -49,10 +49,18 @@
     "documents:import": "bun run scripts/region.ts documents:import"
   },
   "dependencies": {
-    "region-intel": "github:docxology/region-intel#51b18faeec1454e80a533795c6e3859eaeb5fc9b"
+    "region-intel": "github:docxology/region-intel#c4074cc7041ee975f434342229c49609a694e6b3"
   },
   "devDependencies": {
     "typescript": "5.9.3",
     "bun-types": "1.3.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/docxology/reno-nv-intel.git"
+  },
+  "homepage": "https://docxology.github.io/reno-nv-intel/",
+  "bugs": {
+    "url": "https://github.com/docxology/reno-nv-intel/issues"
   }
 }
